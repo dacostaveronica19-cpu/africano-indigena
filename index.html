@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jornada Tecnológica: Herança Indígena e Africana</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+        @media print {
+            .no-print { display: none !important; }
+            .print-block { display: block !important; }
+            body { background: white !important; }
+            @page { margin: 1cm; }
+        }
+        .print-block { display: none; }
+        body { background-color: #F0F4F0; color: #1e293b; font-family: sans-serif; }
+        .tech-card { transition: all 0.3s ease; }
+        .tech-card:hover { transform: translateY(-4px); }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState } = React;
+
+        // Ilustrações em SVG para substituir texto denso
+        const Visuals = {
+            Oca: () => (
+                <svg viewBox="0 0 200 120" className="w-full h-32 mb-4">
+                    <path d="M20,100 Q100,0 180,100" fill="none" stroke="#4A6741" strokeWidth="4"/>
+                    <path d="M40,100 L40,80 M160,100 L160,80 M100,20 L100,100" stroke="#4A6741" strokeWidth="2" strokeDasharray="4"/>
+                    <rect x="85" y="70" width="30" height="30" fill="#4A6741" rx="2"/>
+                    <path d="M10,100 L190,100" stroke="#1e293b" strokeWidth="2"/>
+                </svg>
+            ),
+            Furnace: () => (
+                <svg viewBox="0 0 200 120" className="w-full h-32 mb-4">
+                    <path d="M70,110 L130,110 L120,40 L80,40 Z" fill="#4A6741" opacity="0.8"/>
+                    <path d="M100,10 Q110,30 100,40" stroke="orange" strokeWidth="3" fill="none"/>
+                    <circle cx="100" cy="80" r="10" fill="#F0F4F0" opacity="0.5"/>
+                    <path d="M60,110 L140,110" stroke="#1e293b" strokeWidth="3"/>
+                </svg>
+            ),
+            Canoe: () => (
+                <svg viewBox="0 0 200 100" className="w-full h-32 mb-4">
+                    <path d="M20,50 Q100,80 180,50 L160,40 Q100,60 40,40 Z" fill="#4A6741"/>
+                    <path d="M100,20 L100,60 M90,55 L110,55" stroke="#1e293b" strokeWidth="2"/>
+                </svg>
+            ),
+            Medicine: () => (
+                <svg viewBox="0 0 200 100" className="w-full h-32 mb-4">
+                    <path d="M100,20 Q130,50 100,80 Q70,50 100,20" fill="#4A6741" opacity="0.6"/>
+                    <path d="M100,20 L100,85" stroke="#4A6741" strokeWidth="2"/>
+                    <circle cx="140" cy="60" r="15" fill="none" stroke="#4A6741" strokeWidth="2"/>
+                </svg>
+            )
+        };
+
+        const App = () => {
+            const [view, setView] = useState('intro'); // intro, story, quiz, results
+            const [step, setStep] = useState(0);
+            const [answers, setAnswers] = useState(Array(8).fill(null));
+
+            const storyData = [
+                {
+                    title: "Construções Indígenas: Bioarquitetura",
+                    content: "Antes da internet, os povos indígenas já dominavam a bioarquitetura. As ocas são projetadas com materiais naturais (palha, madeira) que garantem conforto térmico: frescas no calor e aquecidas no frio.",
+                    tech: "Arquitetura e Engenharia de Materiais",
+                    visual: <Visuals.Oca />
+                },
+                {
+                    title: "Terra Preta de Índio: Biotecnologia",
+                    content: "Os povos da Amazônia desenvolveram a 'Terra Preta', um solo extremamente fértil criado através do manejo de resíduos orgânicos e carvão vegetal. É uma tecnologia de regeneração do solo que dura séculos.",
+                    tech: "Gestão Ambiental e Química Orgânica",
+                    visual: <div className="h-32 bg-stone-800 rounded-lg mb-4 flex items-center justify-center text-white font-bold">Solo Fértil</div>
+                },
+                {
+                    title: "Farmacologia da Floresta",
+                    content: "A tecnologia medicinal indígena utiliza o bioma como laboratório. Saberes sobre plantas cicatrizantes e anestésicas foram a base para muitos remédios modernos que compramos hoje.",
+                    tech: "Medicina e Botânica Aplicada",
+                    visual: <Visuals.Medicine />
+                },
+                {
+                    title: "Sistemas de Comunicação Visual",
+                    content: "Grafismos indígenas não são apenas decoração; são códigos tecnológicos que comunicam hierarquia, estado civil e proteção. Um sistema de escrita simbólica complexo e eficaz.",
+                    tech: "Semiótica e Comunicação Gráfica",
+                    visual: <div className="h-32 border-2 border-[#4A6741] border-dashed rounded-lg mb-4 grid grid-cols-4 gap-1 p-2">
+                                {[...Array(8)].map((_, i) => <div key={i} className="bg-[#4A6741] opacity-20 h-full w-full"></div>)}
+                            </div>
+                },
+                {
+                    title: "Siderurgia Africana: O Império do Ferro",
+                    content: "Povos Bantu trouxeram o domínio da metalurgia. Seus fornos atingiam temperaturas altíssimas para fundir ferro de qualidade superior à europeia da época, usado em ferramentas e defesa.",
+                    tech: "Metalurgia e Engenharia Térmica",
+                    visual: <Visuals.Furnace />
+                },
+                {
+                    title: "Engenharia de Mineração",
+                    content: "As 'Mulheres-Mina' detinham conhecimentos avançados de geologia e hidrologia. Elas introduziram técnicas de bateia e canoas de prospecção que revolucionaram a extração de minérios no Brasil.",
+                    tech: "Geologia e Hidrodinâmica",
+                    visual: <div className="h-32 bg-yellow-100 border-2 border-yellow-600 rounded-full w-32 mx-auto mb-4 flex items-center justify-center text-yellow-800 font-bold">Bateia</div>
+                },
+                {
+                    title: "Infraestrutura e Urbanismo",
+                    content: "Técnicas como a taipa de pilão e o adobe (tijolo de barro seco ao sol) foram introduzidas por africanos, permitindo a construção de cidades e edifícios resistentes e sustentáveis.",
+                    tech: "Construção Civil e Urbanismo",
+                    visual: <div className="h-32 flex gap-2 items-end justify-center mb-4">
+                                <div className="bg-[#4A6741] w-8 h-16"></div>
+                                <div className="bg-[#4A6741] w-8 h-24"></div>
+                                <div className="bg-[#4A6741] w-8 h-12"></div>
+                            </div>
+                },
+                {
+                    title: "Tecnologia Naval: Canoas de Tronco Único",
+                    content: "A construção de canoas de grandes dimensões (mais de 11 metros) a partir de um único tronco é uma tecnologia africana que permitiu a exploração de rios e o comércio em larga escala.",
+                    tech: "Engenharia Naval e Logística",
+                    visual: <Visuals.Canoe />
+                }
+            ];
+
+            const quizQuestions = [
+                { q: "As ocas indígenas são consideradas tecnologia porque...", a: "Garantem conforto térmico usando materiais naturais.", options: ["São apenas casas de palha.", "Garantem conforto térmico usando materiais naturais.", "Não são tecnologia, são tradição."], explain: "Tecnologia é o uso do conhecimento para resolver problemas, como o clima." },
+                { q: "O que é a 'Terra Preta de Índio'?", a: "Um solo fértil criado por biotecnologia ancestral.", options: ["Terra que pegou fogo na floresta.", "Um solo fértil criado por biotecnologia ancestral.", "Apenas terra suja de lixo."], explain: "É um manejo químico e orgânico complexo para fertilidade do solo." },
+                { q: "Qual o papel dos grafismos indígenas?", a: "Comunicar códigos e informações sociais.", options: ["Apenas enfeitar o corpo.", "Comunicar códigos e informações sociais.", "Substituir o papel."], explain: "Funcionam como um sistema de comunicação visual e simbólica." },
+                { q: "Os fornos africanos de metalurgia eram importantes porque...", a: "Atingiam altas temperaturas para criar ferro puro.", options: ["Serviam para cozinhar alimentos.", "Eram feitos de ouro.", "Atingiam altas temperaturas para criar ferro puro."], explain: "O controle térmico permitia a criação de ferramentas de alta resistência." },
+                { q: "Quem eram as 'Mulheres-Mina'?", a: "Especialistas em geologia e mineração.", options: ["Trabalhadoras sem conhecimento técnico.", "Mulheres que vendiam ouro.", "Especialistas em geologia e mineração."], explain: "Elas dominavam técnicas avançadas de prospecção e hidrologia." },
+                { q: "A 'Taipa de Pilão' é uma tecnologia de qual área?", a: "Construção Civil.", options: ["Culinária.", "Construção Civil.", "Navegação."], explain: "É uma técnica de compactação de terra para erguer paredes duradouras." },
+                { q: "As canoas africanas de tronco único podiam chegar a que tamanho?", a: "Mais de 11 metros.", options: ["No máximo 2 metros.", "Mais de 11 metros.", "Tamanho de um navio moderno."], explain: "Sua engenharia permitia grandes cargas e longas viagens fluviais." },
+                { q: "Por que dizemos que tecnologia não é só digital?", a: "Porque toda sociedade cria técnicas para resolver problemas.", options: ["Porque internet é ruim.", "Porque antigamente não havia eletricidade.", "Porque toda sociedade cria técnicas para resolver problemas."], explain: "Tecnologia é a aplicação prática de conhecimentos de qualquer natureza." }
+            ];
+
+            const handleQuizSubmit = (qIdx, opt) => {
+                const newAnswers = [...answers];
+                newAnswers[qIdx] = opt;
+                setAnswers(newAnswers);
+            };
+
+            const calculateResults = () => {
+                return answers.filter((ans, i) => ans === quizQuestions[i].a).length;
+            };
+
+            return (
+                <div className="max-w-4xl mx-auto p-4 md:p-8 min-h-screen flex flex-col">
+                    {/* Header */}
+                    <header className="mb-10 text-center no-print border-b-2 border-[#4A6741] pb-4">
+                        <h1 className="text-3xl font-extrabold text-[#4A6741] uppercase tracking-tighter">Exploradores de Saberes</h1>
+                        <p className="text-slate-600 font-medium italic">Tecnologias Indígenas e Africanas no Brasil</p>
+                    </header>
+
+                    {/* Main Interface */}
+                    <main className="flex-grow flex flex-col items-center">
+                        
+                        {view === 'intro' && (
+                            <div className="text-center space-y-6 tech-card bg-white p-8 rounded-2xl shadow-sm border border-slate-200 no-print">
+                                <div className="text-5xl mb-4">🌍</div>
+                                <h2 className="text-2xl font-bold">Tecnologia é muito mais que telas!</h2>
+                                <p className="text-lg leading-relaxed text-slate-700">
+                                    Muitas vezes achamos que tecnologia é apenas o que usa eletricidade ou internet. Mas a verdade é que <strong>todas as sociedades</strong> desenvolvem recursos tecnológicos para sobreviver e prosperar.
+                                </p>
+                                <p className="text-slate-600">
+                                    Nesta jornada, você vai descobrir como os povos indígenas e africanos transformaram o Brasil com engenharia, química, medicina e arte muito antes da era digital.
+                                </p>
+                                <button 
+                                    onClick={() => setView('story')}
+                                    className="bg-[#4A6741] text-white px-10 py-4 rounded-xl font-bold hover:bg-[#3d5435] transition-all shadow-lg active:scale-95"
+                                >
+                                    Iniciar Jornada de Descoberta
+                                </button>
+                            </div>
+                        )}
+
+                        {view === 'story' && (
+                            <div className="w-full space-y-8 no-print">
+                                <div className="flex justify-between items-center text-sm font-bold text-slate-400 uppercase">
+                                    <span>Missão {step + 1} de 8</span>
+                                    <span className="text-[#4A6741]">{step < 4 ? "Herança Indígena" : "Herança Africana"}</span>
+                                </div>
+
+                                <div className="bg-white p-8 rounded-3xl shadow-sm border border-slate-200 tech-card">
+                                    <div className="mb-6">{storyData[step].visual}</div>
+                                    <h2 className="text-2xl font-bold text-[#4A6741] mb-4">{storyData[step].title}</h2>
+                                    <p className="text-lg text-slate-700 mb-6 leading-relaxed">
+                                        {storyData[step].content}
+                                    </p>
+                                    <div className="bg-[#F0F4F0] p-4 rounded-xl inline-block border-l-4 border-[#4A6741]">
+                                        <span className="text-xs font-bold text-slate-500 uppercase block">Área Tecnológica:</span>
+                                        <span className="font-bold text-[#4A6741]">{storyData[step].tech}</span>
+                                    </div>
+                                </div>
+
+                                <div className="flex justify-between gap-4">
+                                    {step > 0 && (
+                                        <button onClick={() => setStep(step - 1)} className="px-6 py-3 font-bold text-slate-500 hover:text-slate-800 uppercase text-sm">Anterior</button>
+                                    )}
+                                    <div className="flex-1"></div>
+                                    {step < 7 ? (
+                                        <button onClick={() => setStep(step + 1)} className="bg-[#4A6741] text-white px-8 py-3 rounded-xl font-bold hover:bg-[#3d5435] shadow-md">Próxima Missão</button>
+                                    ) : (
+                                        <button onClick={() => setView('quiz')} className="bg-orange-600 text-white px-8 py-3 rounded-xl font-bold hover:bg-orange-700 shadow-md">Iniciar Quiz Final</button>
+                                    )}
+                                </div>
+                            </div>
+                        )}
+
+                        {view === 'quiz' && (
+                            <div className="w-full space-y-8 no-print">
+                                <h2 className="text-2xl font-bold text-center mb-8">Desafio de Conhecimento</h2>
+                                {quizQuestions.map((q, qIdx) => (
+                                    <div key={qIdx} className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                                        <p className="font-bold text-lg mb-4 text-slate-800">{qIdx + 1}. {q.q}</p>
+                                        <div className="space-y-3">
+                                            {q.options.map((opt, oIdx) => (
+                                                <label key={oIdx} className={`block p-4 rounded-xl border-2 cursor-pointer transition-all ${answers[qIdx] === opt ? 'border-[#4A6741] bg-[#F0F4F0]' : 'border-slate-100 hover:bg-slate-50'}`}>
+                                                    <input 
+                                                        type="radio" 
+                                                        name={`q-${qIdx}`} 
+                                                        className="hidden" 
+                                                        onChange={() => handleQuizSubmit(qIdx, opt)}
+                                                        checked={answers[qIdx] === opt}
+                                                    />
+                                                    <span className="font-medium">{opt}</span>
+                                                </label>
+                                            ))}
+                                        </div>
+                                    </div>
+                                ))}
+                                <button 
+                                    disabled={answers.includes(null)}
+                                    onClick={() => setView('results')}
+                                    className={`w-full py-5 rounded-2xl font-black text-xl transition-all shadow-xl ${answers.includes(null) ? 'bg-slate-300 text-slate-100' : 'bg-[#4A6741] text-white hover:bg-[#3d5435]'}`}
+                                >
+                                    Ver Meu Desempenho
+                                </button>
+                            </div>
+                        )}
+
+                        {view === 'results' && (
+                            <div className="w-full space-y-8 no-print">
+                                <div className="bg-white p-10 rounded-3xl shadow-xl text-center border-t-8 border-[#4A6741]">
+                                    <Icons.Award />
+                                    <h2 className="text-3xl font-black mb-2 uppercase tracking-tighter">Resultados da Expedição</h2>
+                                    <div className="text-6xl font-black text-[#4A6741] mb-4">
+                                        {calculateResults()} / 8
+                                    </div>
+                                    <p className="text-slate-500 font-medium">Você concluiu sua jornada de descoberta!</p>
+                                </div>
+
+                                <div className="space-y-4">
+                                    <h3 className="font-bold text-slate-400 uppercase text-xs tracking-widest px-2">Análise Detalhada</h3>
+                                    {quizQuestions.map((q, i) => (
+                                        <div key={i} className={`p-6 rounded-2xl border-l-8 bg-white shadow-sm ${answers[i] === q.a ? 'border-green-500' : 'border-red-500'}`}>
+                                            <div className="flex justify-between items-start mb-2">
+                                                <p className="font-bold text-slate-800">{i + 1}. {q.q}</p>
+                                                {answers[i] === q.a ? <span className="text-green-600 font-bold">Acertou!</span> : <span className="text-red-600 font-bold">Errou!</span>}
+                                            </div>
+                                            <p className="text-sm text-slate-600 mb-2 italic">Sua resposta: {answers[i]}</p>
+                                            {answers[i] !== q.a && <p className="text-sm text-green-700 font-bold">Resposta correta: {q.a}</p>}
+                                            <p className="mt-3 text-sm p-3 bg-slate-50 rounded-lg text-slate-700 border border-slate-100">
+                                                <strong>Explicação:</strong> {q.explain}
+                                            </p>
+                                        </div>
+                                    ))}
+                                </div>
+
+                                <button onClick={() => { setView('intro'); setStep(0); setAnswers(Array(8).fill(null)); }} className="w-full bg-slate-800 text-white py-4 rounded-xl font-bold hover:bg-black transition-all">
+                                    Jogar Novamente
+                                </button>
+                            </div>
+                        )}
+                    </main>
+
+                    {/* Printable Section */}
+                    <section className="hidden print-block bg-white text-black">
+                        <h1 className="text-2xl font-bold border-b-2 border-black pb-2 mb-4">Atividade: Tecnologias Ancestrais Brasileiras</h1>
+                        <p className="mb-6 font-serif">A tecnologia não se resume ao digital. Leia os resumos e responda ao quiz.</p>
+                        
+                        <div className="grid grid-cols-2 gap-4 mb-8">
+                            {storyData.map((d, i) => (
+                                <div key={i} className="border p-2 rounded text-[10px]">
+                                    <h3 className="font-bold uppercase underline">{d.title}</h3>
+                                    <p>{d.content}</p>
+                                    <p className="font-bold italic mt-1 text-[#4A6741]">Tecnologia: {d.tech}</p>
+                                </div>
+                            ))}
+                        </div>
+
+                        <h2 className="font-bold border-t pt-4">Quiz de Avaliação:</h2>
+                        <div className="space-y-4 mt-4">
+                            {quizQuestions.map((q, i) => (
+                                <div key={i} className="text-xs">
+                                    <p className="font-bold">{i+1}. {q.q}</p>
+                                    {q.options.map((o, idx) => <p key={idx}>[ ] {o}</p>)}
+                                </div>
+                            ))}
+                        </div>
+                        <footer className="mt-8 text-[8px] border-t pt-2 text-center italic">
+                            Verônica Silveira - dacostaveronica19@gmail.com | academiaisidoro.wordpress.com
+                        </footer>
+                    </section>
+
+                    {/* Footer */}
+                    <footer className="mt-12 text-slate-400 text-[10px] text-center no-print pb-8">
+                        <p className="font-bold mb-1 tracking-widest uppercase">Tecnologias de Matriz Africana e Indígena</p>
+                        <p>Desenvolvido por Verônica Silveira | dacostaveronica19@gmail.com</p>
+                        <p>academiaisidoro.wordpress.com</p>
+                    </footer>
+                </div>
+            );
+        };
+
+        const Icons = {
+            Award: () => <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="mx-auto mb-4 text-yellow-500"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
